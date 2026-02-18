@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暮らしの相談支援業務 | マンション管理士事務所</title>
+    <style>
+        :root {
+            --main-color: #e8734d;
+            --accent-color: #f4a261;
+            --professional-orange: #d66234;
+            --nutrition-orange: #ff8c42;
+            --bg-light: #fef8f4;
+            --card-white: #ffffff;
+            --text-dark: #4a3428;
+            --border-light: #f5dcc8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ヘッダー */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .badge-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+            color: white;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(232, 115, 77, 0.3);
+        }
+
+        .badge.professional {
+            background: linear-gradient(135deg, var(--professional-orange), var(--accent-color));
+        }
+
+        .main-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--main-color);
+            margin-bottom: 15px;
+            letter-spacing: -0.01em;
+        }
+
+        .sub-title {
+            font-size: 1.05rem;
+            color: var(--professional-orange);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: #9a7362;
+            font-weight: 500;
+        }
+
+        /* コンセプトカード */
+        .concept-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 45px 50px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            line-height: 2.1;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border-left: 6px solid var(--professional-orange);
+        }
+
+        .concept-highlight {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.12) 0%, rgba(232, 115, 77, 0.12) 100%);
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .concept-highlight strong {
+            color: var(--accent-color);
+            font-size: 1.05rem;
+        }
+
+        /* 差別化ポイント */
+        .differentiation-wrapper {
+            margin-bottom: 70px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--main-color);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: #9a7362;
+        }
+
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .strength-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            border-top: 5px solid var(--accent-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .strength-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(244, 162, 97, 0.2);
+        }
+
+        .strength-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), var(--main-color));
+            color: white;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 40px;
+            margin-bottom: 15px;
+        }
+
+        .strength-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--main-color);
+            margin-bottom: 12px;
+        }
+
+        .strength-desc {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* 業務範囲の明確化 */
+        .scope-section {
+            background: linear-gradient(135deg, rgba(214, 98, 52, 0.05) 0%, rgba(244, 162, 97, 0.08) 100%);
+            padding: 50px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .scope-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .scope-grid { grid-template-columns: 1fr; }
+            .main-title { font-size: 1.7rem; }
+            .strength-grid { grid-template-columns: 1fr; }
+        }
+
+        .scope-box {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .scope-box.our-scope {
+            border: 3px solid var(--accent-color);
+        }
+
+        .scope-box.partner-scope {
+            border: 2px solid var(--border-light);
+        }
+
+        .scope-label {
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scope-label.ours {
+            color: var(--accent-color);
+        }
+
+        .scope-label.partners {
+            color: var(--professional-orange);
+        }
+
+        .scope-icon {
+            font-size: 1.5rem;
+        }
+
+        .scope-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .scope-list li {
+            padding: 10px 0 10px 28px;
+            position: relative;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .scope-list li::before {
+            content: "●";
+            position: absolute;
+            left: 8px;
+            font-size: 0.7rem;
+        }
+
+        .scope-box.our-scope .scope-list li::before {
+            color: var(--accent-color);
+        }
+
+        .scope-box.partner-scope .scope-list li::before {
+            color: var(--professional-orange);
+        }
+
+        /* サービスカード */
+        .service-section {
+            margin-bottom: 60px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .service-grid { grid-template-columns: 1fr; }
+        }
+
+        .service-card {
+            background: var(--card-white);
+            border-radius: 16px;
+            padding: 40px;
+            border-bottom: 6px solid var(--main-color);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px) scale(1.005);
+            box-shadow: 0 18px 35px rgba(232, 115, 77, 0.15);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--main-color);
+            flex: 1;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .service-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .service-tag.core {
+            background: rgba(214, 98, 52, 0.15);
+            color: var(--professional-orange);
+        }
+
+        .service-tag.collab {
+            background: rgba(244, 162, 97, 0.15);
+            color: var(--accent-color);
+        }
+
+        .service-tag.nutrition {
+            background: rgba(255, 140, 66, 0.15);
+            color: var(--nutrition-orange);
+        }
+
+        .service-subtitle {
+            font-size: 0.92rem;
+            color: #9a7362;
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .service-content h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .service-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+        }
+
+        .service-content li {
+            padding: 7px 0 7px 22px;
+            position: relative;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .service-content li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* 連携ネットワーク */
+        .network-section {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .network-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .network-center {
+            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(232, 115, 77, 0.3);
+            min-width: 200px;
+        }
+
+        .network-partners {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .partner-node {
+            background: var(--bg-light);
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .partner-node:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(244, 162, 97, 0.15);
+        }
+
+        .partner-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .partner-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--professional-orange);
+            margin-bottom: 5px;
+        }
+
+        .partner-role {
+            font-size: 0.8rem;
+            color: #9a7362;
+            line-height: 1.4;
+        }
+
+        /* フッター */
+        .footer {
+            margin-top: 80px;
+            padding: 45px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--professional-orange), var(--accent-color));
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(232, 115, 77, 0.3);
+        }
+
+        .footer-main {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+        }
+
+        .footer-sub {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* アニメーション */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="badge-group">
+            <span class="badge professional">マンション管理士事務所</span>
+            <span class="badge">地域課題解決型起業支援事業者</span>
+        </div>
+        <h1 class="main-title">暮らしの相談支援業務</h1>
+        <div class="sub-title">住まいの専門家が、有資格者と協働して暮らし全体をサポート</div>
+        <div class="tagline">— マンション管理の知見 × 福祉・栄養の専門性 —</div>
+    </div>
+
+    <div class="concept-card">
+        <p> 当事務所は、建物管理だけでなく<strong>「居住者の暮らしの質」</strong>に深く関わる専門家です。高齢化が進む中、住民の見守りや生活課題への対応は、管理組合・管理会社からも求められるようになっています。マンション管理士としての不動産・住環境の専門知識をベースに、<strong>福祉・医療・栄養など有資格者との協働体制</strong>を構築。「住まい」を起点として、生活全般にわたる相談に対応する<strong>総合的な暮らしの相談窓口</strong>を提供します。</p>
+        <div class="concept-highlight">
+            <strong>事務所の強み：<strong>不動産の実務知識 × 福祉関連有資格者とのネットワーク = 他にはない包括的支援
+        </div>
+    </div>
+
+    <!-- 当事務所の3つの差別化ポイント -->
+    <div class="differentiation-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">当事務所の3つの差別化ポイント</h2>
+            <p class="section-subtitle">マンション管理士事務所だからこそできる、統合的な支援</p>
+        </div>
+        <div class="strength-grid">
+            <div class="strength-card">
+                <div class="strength-number">1</div>
+                <div class="strength-title">マンション管理の実務知識</div>
+                <div class="strength-desc">
+                    区分所有・管理規約・修繕計画など、マンション特有の課題に精通。高齢居住者への配慮や共用部のバリアフリー化、管理組合との調整など、実務に即したアドバイスが可能です。
+                </div>
+            </div>
+            <div class="strength-card">
+                <div class="strength-number">2</div>
+                <div class="strength-title">福祉・栄養の有資格者と協働</div>
+                <div class="strength-desc">
+                    管理栄養士など、福祉・医療分野の専門家と業務提携。住環境だけでなく、健康管理・栄養改善・社会参加まで、多角的な視点で暮らしを支えます。
+                </div>
+            </div>
+            <div class="strength-card">
+                <div class="strength-number">3</div>
+                <div class="strength-title">マンション居住者の見守り機能</div>
+                <div class="strength-desc">
+                    管理組合・管理会社と連携した定期的な見守り、異変の早期発見、緊急時の対応調整。マンションコミュニティ内での孤立予防と安心の仕組みづくりを支援します。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 業務範囲の明確化 -->
+    <div class="scope-section">
+        <div class="section-header">
+            <h2 class="section-title">業務範囲の明確化</h2>
+            <p class="section-subtitle">マンション管理士としてできること / 専門家と連携すること</p>
+        </div>
+        <div class="scope-grid">
+            <div class="scope-box our-scope">
+                <div class="scope-label ours">
+                    <span class="scope-icon">🏢</span>
+                    <span>当事務所の業務範囲</span>
+                </div>
+                <ul class="scope-list">
+                    <li>マンション居住に関する総合相談窓口</li>
+                    <li>住環境アセスメント（バリアフリー、安全性評価）</li>
+                    <li>高齢者住宅・サ高住等の情報提供と選定支援</li>
+                    <li>管理組合・管理会社との調整</li>
+                    <li>住宅改修・設備導入のアドバイス</li>
+                    <li>居住者見守りネットワークの構築支援</li>
+                    <li>福祉・医療・栄養専門家への橋渡し</li>
+                    <li>地域包括ケアシステムとの連携調整<li>賃貸マンション、戸建住宅への対応も可能</li> </li>
+                </ul>
+            </div>
+            <div class="scope-box partner-scope">
+                <div class="scope-label partners">
+                    <span class="scope-icon">🤝</span>
+                    <span>協働する専門家の業務</span>
+                </div>
+                <ul class="scope-list">
+                                       <li><strong>管理栄養士：</strong>栄養評価、食事指導、栄養改善計画</li>
+                    <li><strong>福祉関連：</strong>ケアマネジャーによる介護保険サービスの
+                      　　　　　　ケアプラン作成</li>
+                    <li><strong>福祉用具関連：</strong>住宅改修による福祉住環境整備協働支援</li>
+                    <li><strong>建築関連：</strong>住宅リフォーム関連各種相談、助言</li>
+                    <li><strong>介護事業所：</strong>訪問介護、デイサービス等の提供</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- サービス内容 -->
+    <div class="service-section">
+        <div class="section-header">
+            <h2 class="section-title">具体的なサービス内容</h2>
+            <p class="section-subtitle">6つの柱で、暮らしをトータルサポート</p>
+        </div>
+        <div class="service-grid">
+            
+            <!-- 1. マンション居住相談 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">マンション居住相談・<br>住環境アセスメント</h3>
+                    <div class="service-tags">
+                        <span class="service-tag core">管理士業務</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    マンション管理の専門知識を活かし、居住継続の可能性を多角的に評価
+                </div>
+                <div class="service-content">
+                    <h4>相談内容</h4>
+                    <ul>
+                        <li>現在のマンションでの居住継続可否の判断</li>
+                        <li>バリアフリー化の必要性と実現可能性の評価</li>
+                        <li>管理規約上の制約確認（ペット、リフォーム等）</li>
+                        <li>共用部の安全性（エレベーター、段差、手すり等）</li>
+                        <li>管理組合への要望調整・合意形成支援</li>
+                    </ul>
+                    <h4>アウトプット</h4>
+                    <ul>
+                        <li>住環境評価レポートの作成</li>
+                        <li>住み替えが必要な場合の次のステップ提案</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. 高齢者住宅選定支援 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">高齢者住宅・<br>サ高住選定支援</h3>
+                    <div class="service-tags">
+                        <span class="service-tag core">管理士業務</span>
+                        <span class="service-tag collab">福祉連携</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    不動産と福祉の両面から、最適な住まいを提案（契約仲介は不動産業者が実施）
+                </div>
+                <div class="service-content">
+                    <h4>当事務所の役割</h4>
+                    <ul>
+                        <li>身体状況・生活習慣・予算のヒアリング</li>
+                        <li>サ高住、住宅型有料老人ホーム等の情報提供</li>
+                        <li>立地条件（医療・買い物アクセス）の評価</li>
+                        <li>入居後の生活イメージと必要なサービスの整理</li>
+                        <li>信頼できる不動産業者・住宅事業者への紹介</li>
+                    </ul>
+                    <h4>差別化ポイント</h4>
+                    <ul>
+                        <li>マンション管理の知見で建物・管理体制を評価</li>
+                        <li>協働する福祉専門家の視点も加えた多角的判断</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. 栄養相談・食生活支援 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">栄養相談・<br>食生活支援</h3>
+                    <div class="service-tags">
+                        <span class="service-tag nutrition">管理栄養士</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    提携管理栄養士による専門的な栄養評価・食事指導（住環境と連動した支援）
+                </div>
+                <div class="service-content">
+                    <h4>提供サービス（管理栄養士が実施）</h4>
+                    <ul>
+                        <li>栄養スクリーニング（低栄養・過栄養リスク評価）</li>
+                        <li>疾患・服薬を考慮した個別食事指導</li>
+                        <li>咀嚼・嚥下機能に応じた食形態の提案</li>
+                        <li>調理困難な方への配食サービス情報提供</li>
+                        <li>定期モニタリングと食生活改善フォロー</li>
+                    </ul>
+                    <h4>住まいとの連動</h4>
+                    <ul>
+                        <li>キッチン設備の使いやすさ評価（マンション管理士）</li>
+                        <li>買い物アクセスの確認と代替手段の提案</li>
+                        <li>配食サービス事業者の導入調整</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. 見守りネットワーク構築 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">マンション居住者<br>見守りネットワーク構築</h3>
+                    <div class="service-tags"> <span class="service-tag core">管理士業務</span>
+                        <span class="service-tag collab">福祉連携</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    管理組合・管理会社と連携し、孤立防止と早期発見の仕組みづくり
+                </div>
+                <div class="service-content">
+                    <h4>サービス内容</h4>
+                    <ul>
+                        <li>管理組合への見守り体制提案（理事会での説明）</li>
+                        <li>管理会社との連携による定期確認</li>
+                        <li>安否確認センサー・緊急通報装置の導入支援</li>
+                        <li>居住者同士の緩やかな見守りコミュニティ形成</li>
+                        <li>異変発見時の連絡フロー整備</li>
+                    </ul>
+                    <h4>連携体制</h4>
+                    <ul>
+                        <li>地域包括支援センターとの情報共有</li>
+                        <li>緊急時の医療・福祉サービス手配調整</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. 住環境改善・福祉用具導入 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">住環境改善・<br>福祉用具導入支援</h3>
+                    <div class="service-tags">
+                        <span class="service-tag core">管理士業務</span>
+                        <span class="service-tag collab">福祉連携</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    マンション特有の制約を踏まえた、実現可能な改修提案
+                </div>
+                <div class="service-content">
+                    <h4>当事務所の役割</h4>
+                    <ul>
+                        <li>管理規約・使用細則の確認（工事制限の把握）</li>
+                        <li>専有部のバリアフリー改修アドバイス</li>
+                        <li>管理組合への工事申請サポート</li>
+                        <li>介護保険・自治体助成制度の情報提供</li>
+                        <li>福祉用具専門相談員との橋渡し</li>
+                    </ul>
+                    <h4>具体的な改善例</h4>
+                    <ul>
+                        <li>手すり設置、段差解消、扉の引き戸化</li>
+                        <li>トイレ・浴室の安全性向上</li>
+                        <li>介護ベッド、歩行器等の適切な用具選定</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 6. 地域包括ケア連携調整 -->
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-title">地域包括ケアシステム<br>連携調整</h3>
+                    <div class="service-tags">
+                        <span class="service-tag collab">多職種協働</span>
+                    </div>
+                </div>
+                <div class="service-subtitle">
+                    医療・介護・福祉の専門職と協働し、切れ目ない支援を実現
+                </div>
+                <div class="service-content">
+                    <h4>コーディネート業務</h4>
+                    <ul>
+                        <li>地域包括支援センターとの連携窓口</li>
+                        <li>ケアマネジャーとの協働（住環境情報の共有）</li>
+                        <li>訪問看護・訪問介護事業所との調整</li>
+                        <li>かかりつけ医との医療連携サポート</li>
+                        <li>各専門職への適切なタイミングでの橋渡し</li>
+                    </ul>
+                    <h4>目指す姿</h4>
+                    <ul>
+                        <li>住まい・栄養・医療・介護が連動した総合支援</li>
+                        <li>地域で安心して暮らし続けられる体制づくり</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 連携ネットワーク -->
+    <div class="network-section">
+        <div class="section-header">
+            <h2 class="section-title">協働ネットワーク</h2>
+            <p class="section-subtitle">有資格者との連携で、専門性の高い支援を実現</p>
+        </div>
+        <div class="network-visual">
+            <div class="network-center">
+                当事務所<br>（マンション管理士）<br>
+                <span style="font-size: 0.85rem; font-weight: 600;">住まいの相談窓口</span>
+            </div>
+        </div>
+        <div class="network-partners">
+            <div class="partner-node">
+                <div class="partner-icon">🍎</div>
+                <div class="partner-name">管理栄養士</div>
+                <div class="partner-role">栄養評価・食事指導<br>栄養改善プログラム</div>
+            </div>
+            <div class="partner-node">
+                <div class="partner-icon">🤲</div>
+                <div class="partner-name">福祉関連</div>
+                <div class="partner-role">福祉サービス調整<br>権利擁護支援</div>
+            </div>
+            <div class="partner-node">
+                <div class="partner-icon">♿</div>
+                <div class="partner-name">福祉用具関連</div>
+                <div class="partner-role">福祉用具貸与、販売<br>利用サービス計画</div>
+            </div>
+            <div class="partner-node">
+                <div class="partner-icon">🏢</div>
+                <div class="partner-name">当事務所</div>
+                <div class="partner-role">高齢者住宅の入居支援<br>高齢者住宅物件紹介</div>
+            </div>
+            <div class="partner-node">
+                <div class="partner-icon">👪</div>
+                <div class="partner-name">介護事業所</div>
+                <div class="partner-role">ケアマネジメント<br>訪問介護サービス</div>
+            </div>
+            <div class="partner-node">
+                <div class="partner-icon">🏛️</div>
+                <div class="partner-name">地域包括支援センター</div>
+                <div class="partner-role">総合相談<br>地域連携推進</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-main">マンション管理の専門性 × 福祉・栄養の協働</div>
+        <div class="footer-sub">住まいを起点に、暮らし全体を支える総合相談窓口</div>
+    </div>
+</div>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
